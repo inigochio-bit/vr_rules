@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR場景使用守則 | 啟智早期訓練中心</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 改為亮色主題 */
+            --bg-light: #ffffff;
+            --text-dark: #333333;
+            --text-gray: #555555;
+            --accent-coral: #ff6b4a;
+            --accent-purple: #9b8dc9;
+            --accent-mint: #5ecfb1;
+            --section-spacing: 5rem;
+            --container-padding: 2rem;
+            --card-bg: #fafafa;
+            --border-light: #eaeaea;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-coral);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        section {
+            padding: var(--section-spacing) 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,107,74,0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(155,141,201,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .org-name {
+            font-size: 1rem;
+            color: var(--accent-mint);
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background-color: var(--accent-coral);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .btn:hover {
+            background-color: #ff8566;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,107,74,0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-purple);
+            color: white;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background-color: #f9f9f9;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-coral);
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .step-card:hover {
+            transform: translateX(10px);
+        }
+
+        .step-card.power-off {
+            border-left-color: var(--accent-purple);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-coral);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-card.power-off .step-number {
+            background-color: var(--accent-purple);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .step-content {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .arrow-icon {
+            color: var(--accent-mint);
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+        }
+
+        /* Warnings Section */
+        .warnings-section {
+            background-color: var(--bg-light);
+        }
+
+        .warning-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .warning-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .warnings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .warning-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background-color: rgba(255,107,74,0.03);
+            border: 1px solid rgba(255,107,74,0.15);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .warning-item:hover {
+            background-color: rgba(255,107,74,0.06);
+            transform: translateY(-5px);
+        }
+
+        .warning-bullet {
+            min-width: 12px;
+            height: 12px;
+            background-color: var(--accent-coral);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+        }
+
+        .warning-text {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: var(--accent-coral);
+            font-weight: 600;
+        }
+
+        .time-highlight {
+            color: var(--accent-mint);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-mint);
+            background-color: rgba(94,207,177,0.05);
+        }
+
+        .contact-label {
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f5f5f5;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-content {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--accent-mint);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-coral);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 3rem;
+                --container-padding: 1.5rem;
+            }
+
+            .warnings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .warning-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .color-mint {
+            color: var(--accent-mint);
+        }
+
+        .color-purple {
+            color: var(--accent-purple);
+        }
+
+        .color-coral {
+            color: var(--accent-coral);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="org-name">澳門展智服務協會</span>
+            <h1>VR場景使用守則</h1>
+            <p class="subtitle">
+                啟智早期訓練中心<br>
+                <span style="font-size: 0.9rem; opacity: 0.7;">前澳門弱智人士服務協會</span>
+            </p>
+            <a href="#steps" class="btn">查看使用指引</a>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section id="steps" class="steps-section">
+        <div class="container">
+            <h2>設備操作流程</h2>
+            <p style="color: var(--text-gray); margin-bottom: 2rem;">請按照以下步驟正確開關設備，確保安全使用</p>
+            
+            <div class="steps-grid">
+                <!-- Power On -->
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">開機步驟</h3>
+                    <div class="step-content">
+                        <p style="margin-bottom: 1rem;">
+                            <span class="arrow-icon">➜</span>按<span class="highlight">總電源</span>（拖排）
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            <span class="arrow-icon">➜</span>場景內<span class="color-mint">藍屏</span>
+                        </p>
+                        <p>
+                            <span class="arrow-icon">➜</span>開<span class="highlight">電腦主機</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Power Off -->
+                <div class="step-card power-off">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">關機步驟</h3>
+                    <div class="step-content">
+                        <p style="margin-bottom: 1rem;">
+                            <span class="arrow-icon">➜</span>場景內觸控<span class="color-purple">「關機」</span>
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            <span class="arrow-icon">➜</span>場景內<span class="color-mint">藍屏</span>
+                        </p>
+                        <p>
+                            <span class="arrow-icon">➜</span>總電源（拖排）
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warnings Section -->
+    <section class="warnings-section">
+        <div class="container">
+            <div class="warning-header">
+                <div class="warning-icon">!</div>
+                <h2>注意事項</h2>
+            </div>
+
+            <div class="warnings-grid">
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        互動過程中需由<span class="highlight">家長、教師或監護人全程陪同</span>，確保操作安全
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        場景不宜超過<span class="highlight">4人</span>同時使用
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        場景區域內<span class="highlight">嚴禁飲食</span>
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        單次使用時間不超過<span class="time-highlight">20分鐘</span>，避免眼睛疲勞
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        <span class="highlight">嚴禁直視投影器</span>
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        提醒不可<span class="highlight">拍打、撞擊設備</span>或將物品塞入投影機孔洞
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        禁止使用<span class="highlight">尖銳邊角</span>的互動工具，避免意外
+                    </div>
+                </div>
+
+                <div class="warning-item">
+                    <div class="warning-bullet"></div>
+                    <div class="warning-text">
+                        不得<span class="highlight">塗污或毀壞</span>區域內牆身
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>聯絡我們</h2>
+            <p style="color: var(--text-gray);">如需協助或查詢，請與中心聯絡</p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-label">地址</div>
+                    <div class="contact-value">澳門鴨涌馬路110號茵豪薈OR/C</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-label">電話</div>
+                    <div class="contact-value">2852 2640 / 2856 5517</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-label">傳真</div>
+                    <div class="contact-value">2836 6873</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-label">電郵</div>
+                    <div class="contact-value">KaiChi_Center@maids.org.mo</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <a href="https://www.maids.org.mo" target="_blank" class="btn btn-outline">瀏覽協會網站</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 澳門展智服務協會（前澳門弱智人士服務協會）</p>
+                <p style="margin-top: 0.5rem;">啟智早期訓練中心</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to cards
+        document.querySelectorAll('.step-card, .warning-item, .contact-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
